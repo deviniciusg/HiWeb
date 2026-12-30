@@ -1,1245 +1,558 @@
 <!DOCTYPE html>
-<html class="dark scroll-smooth" lang="pt-BR">
-
+<html lang="pt-BR">
 <head>
   <meta charset="utf-8">
-  <meta content="width=device-width, initial-scale=1.0" name="viewport">
-  <title>HiWeb | Criação de Sites e Tráfego Pago para Negócios</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HiWeb | Engenharia Web e Gestão de Tráfego Pago para Negócios</title>
+  <meta name="description" content="Sites de alta performance, landing pages de conversão, Google Meu Negócio e gestão de tráfego pago (Google Ads e Meta Ads) para transformar visitas em clientes reais.">
+  <meta name="theme-color" content="#0A0E13">
+  <link rel="canonical" href="https://hiweb.com.br/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:url" content="https://hiweb.com.br/">
+  <meta property="og:title" content="HiWeb | Engenharia Web e Gestão de Tráfego Pago">
+  <meta property="og:description" content="Unimos desenvolvimento web de alta performance, gestão de tráfego pago e rastreamento real para escalar a aquisição da sua empresa.">
   <link rel="icon" href="assets/logo1x1.png" type="image/png">
-  <!-- Google Fonts -->
-  <link href="https://fonts.googleapis.com" rel="preconnect">
-  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
-  <link
-    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap"
-    rel="stylesheet">
-  <link
-    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
-    rel="stylesheet">
 
-  <!-- Stylesheets -->
-  <link href="style.css?v=3" rel="stylesheet">
-
-  <!-- Tailwind -->
-  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-  <script id="tailwind-config">
-    tailwind.config = {
-      darkMode: "class",
-      theme: {
-        extend: {
-          colors: {
-            "surface-root": "#0A0E13",
-            "surface-subtle": "#101419",
-            "surface-card": "#141A22",
-            "surface-border": "#1E2734",
-            "electric-cyan": "#00D2FF",
-            "cyan-glow": "#38BDF8",
-            "royal-blue": "#0066FF",
-            "text-primary": "#F8FAFC",
-            "text-muted": "#94A3B8"
-          },
-          fontFamily: {
-            sans: ["Plus Jakarta Sans", "sans-serif"],
-            mono: ["Space Grotesk", "monospace"]
-          }
-        }
-      }
-    }
+  <!-- Google Consent Mode v2 (Estado Padrão) -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    (function () {
+      var savedConsent = null;
+      try { savedConsent = localStorage.getItem('hiweb_consent_v2'); } catch (_) {}
+      var state = savedConsent === 'granted' ? 'granted' : 'denied';
+      gtag('consent', 'default', {
+        ad_storage: state,
+        analytics_storage: state,
+        ad_user_data: state,
+        ad_personalization: state,
+        wait_for_update: 500
+      });
+    })();
   </script>
+
+  <!-- Google Tag Manager (Substituir {{GTM_CONTAINER_ID}} antes do Go-Live) -->
+  <!--
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+  })(window,document,'script','dataLayer','{{GTM_CONTAINER_ID}}');</script>
+  -->
+
+  <!-- Tipografia Otimizada (Non-Render-Blocking) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  </noscript>
+
+  <link rel="stylesheet" href="style.css?v=4">
+  <script src="home.js" defer></script>
 </head>
+<body id="inicio">
 
-<body class="bg-surface-root text-text-primary antialiased relative">
-  <!-- ========================================== -->
-  <!-- BARRA DE PROGRESSO DE ROLAGEM              -->
-  <!-- ========================================== -->
-  <div id="scroll-progress-bar"></div>
-
-  <!-- ========================================== -->
-  <!-- 1. CABEÇALHO                              -->
-  <!-- ========================================== -->
-  <header
-    class="site-header fixed top-0 left-0 right-0 w-full z-50 bg-[#0A0E13]/90 backdrop-blur-md border-b border-surface-border/70 transition-all">
-    <div class="max-w-6xl mx-auto px-6 h-20 flex items-center justify-between">
-      <!-- Logo HiWeb -->
-      <a class="flex items-center gap-3 group" href="#inicio">
-        <img alt="HiWeb Logo" class="h-9 sm:h-10 w-auto object-contain transition-transform duration-300 group-hover:scale-105" src="assets/logo1x1.png">
-        <p class="text-xl font-bold tracking-tight">Hi<span class="text-[#00d3fc]">Web</span></p>
+  <!-- =====================================================================
+       1. CABEÇALHO
+       ===================================================================== -->
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="brand-mark" href="#inicio" aria-label="HiWeb - Início">
+        <img class="brand-mark__img" src="assets/logo-72.webp" alt="Logo HiWeb" width="36" height="36" fetchpriority="high" decoding="async">
+        <span class="brand-mark__text">Hi<span>Web</span></span>
       </a>
 
-      <!-- Navegação concisa -->
-      <nav class="hidden md:flex items-center gap-8 text-xs font-semibold uppercase tracking-wider text-text-muted">
-        <a class="nav-link-animated hover:text-electric-cyan transition-colors" href="#sobre">Sobre Nós</a>
-        <a class="nav-link-animated hover:text-electric-cyan transition-colors" href="#clientes">Clientes</a>
-        <a class="nav-link-animated hover:text-electric-cyan transition-colors" href="#servicos">Serviços</a>
-        <a class="nav-link-animated hover:text-electric-cyan transition-colors" href="#contato">Contato</a>
+      <nav class="site-nav" aria-label="Navegação principal">
+        <a href="#sobre">Sobre</a>
+        <a href="#clientes">Projetos</a>
+        <a href="#servicos">Serviços</a>
+        <a class="site-nav__highlight" href="gestao-de-trafego/">Tráfego Pago</a>
+        <a href="#contato">Contato</a>
       </nav>
 
-      <!-- Botão Direto -->
-      <div class="flex items-center">
-        <a class="btn-shimmer inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-electric-cyan text-surface-root font-bold text-xs uppercase tracking-wider hover:bg-white transition-all shadow-[0_0_15px_rgba(0,210,255,0.3)] hover:shadow-[0_0_25px_rgba(0,210,255,0.6)] hover:scale-105"
-          href="https://wa.me/5561994003108?text=Ol%C3%A1!%20Gostaria%20de%20conversar%20sobre%20meu%20projeto."
-          rel="noopener noreferrer" target="_blank">
-          <span class="material-symbols-outlined text-base">chat</span>
-          <span>Vamos Conversar</span>
-        </a>
-      </div>
+      <a class="btn btn--secondary" href="#contato">Solicitar Análise</a>
     </div>
   </header>
 
-  <main class="pt-20">
-    <!-- ========================================== -->
-    <!-- 2. HERO SECTION                           -->
-    <!-- ========================================== -->
-    <section class="relative flex items-center justify-center py-20 lg:py-28 px-6 overflow-hidden" id="inicio">
-      <!-- Orbs de fundo com animação fluida -->
-      <div class="ambient-glow-orb-1 top-1/2 left-1/4"></div>
-      <div class="ambient-glow-orb-2 top-1/3 right-1/4"></div>
-      <div class="absolute inset-0 bg-tech-grid pointer-events-none"></div>
+  <main>
+    <!-- =====================================================================
+         2. HERO SECTION
+         ===================================================================== -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container hero__grid">
+        <div>
+          <span class="eyebrow eyebrow-pill">
+            <span class="eyebrow-dot" aria-hidden="true"></span>
+            <span>ENGENHARIA WEB &amp; AQUISIÇÃO DE CLIENTES</span>
+          </span>
 
-      <div class="max-w-7xl mx-auto relative z-10 w-full">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
-          
-          <!-- Coluna Esquerda: Apresentação e Chamada para Ação -->
-          <div class="lg:col-span-6 flex flex-col items-start text-left">
-            <!-- Tag / Pill com radar ativo -->
-            <div class="reveal-on-scroll mb-6">
-              <div class="hero-badge">
-                <span class="radar-beacon w-2 h-2 rounded-full bg-electric-cyan"></span>
-                <span class="text-xs font-mono font-semibold tracking-wider text-electric-cyan uppercase">Tecnologia &amp; Estratégia de Crescimento</span>
-              </div>
+          <h1 id="hero-title" class="h1">
+            Presença digital de alta performance que gera <span class="text-gradient">clientes reais</span>.
+          </h1>
+
+          <p class="lead-text">
+            Unimos desenvolvimento web rápido, gestão estratégica de tráfego pago (Google Ads e Meta Ads) e rastreamento técnico para colocar sua empresa na frente de quem tem intenção de compra.
+          </p>
+
+          <div class="hero__actions">
+            <a class="btn btn--primary" href="gestao-de-trafego/">
+              <span>Conhecer Gestão de Tráfego</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+            </a>
+            <a class="btn btn--secondary" href="#clientes">Ver Projetos Reais</a>
+          </div>
+
+          <div class="hero__trust">
+            <span class="hero__trust-item">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#00D2FF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              <span>Sites Rápidos &amp; Otimizados</span>
+            </span>
+            <span class="hero__trust-item">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#00D2FF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              <span>Google Ads &amp; Meta Ads</span>
+            </span>
+            <span class="hero__trust-item">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#00D2FF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              <span>Foco em Conversão</span>
+            </span>
+          </div>
+        </div>
+
+        <!-- Case em Destaque: AJA -->
+        <article class="case-card case-card--featured">
+          <div class="case-card__media">
+            <img class="case-card__img" src="assets/aja-display.webp?v=2" alt="Mockup do portal institucional AJA Aliança Jurídica pela Amazônia" width="768" height="612" fetchpriority="high" decoding="async">
+            <div class="case-card__badges">
+              <span class="badge">Institucional &amp; ESG</span>
+              <span class="badge badge--accent">Case em Destaque</span>
             </div>
+          </div>
 
-            <h1 class="reveal-on-scroll reveal-delay-1 text-4xl sm:text-5xl xl:text-6xl font-extrabold tracking-tight text-text-primary leading-[1.15]">
-              Impulsione seu negócio com uma <span class="animated-gradient-text">presença digital forte</span>.
-            </h1>
-
-            <p class="reveal-on-scroll reveal-delay-2 mt-6 text-base sm:text-lg text-text-muted max-w-xl font-light leading-relaxed">
-              Criamos sites modernos e anúncios estratégicos que colocam sua empresa na frente das pessoas certas — transformando visitas na internet em clientes reais para você.
+          <div class="case-card__body">
+            <h2 class="h3">AJA — Aliança Jurídica pela Amazônia</h2>
+            <p class="case-card__desc">
+              Rede jurídica diversa e representativa que conecta advogados, pesquisadores, organizações da sociedade civil e clínicas de direito para potencializar a justiça socioambiental.
             </p>
 
-            <div class="reveal-on-scroll reveal-delay-3 mt-8 flex flex-col sm:flex-row items-stretch sm:items-center gap-4 w-full sm:w-auto">
-              <a class="btn-shimmer btn-pulse-glow inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full bg-electric-cyan text-surface-root font-bold text-sm tracking-wider uppercase shadow-[0_4px_25px_rgba(0,210,255,0.35)] hover:bg-white hover:scale-105 transition-all group" href="#contato">
-                <span>Quero Alavancar Meu Negócio</span>
-                <span class="material-symbols-outlined text-base transition-transform duration-300 group-hover:translate-x-1">arrow_forward</span>
-              </a>
-              <a class="inline-flex items-center justify-center gap-2 px-7 py-4 rounded-full border border-surface-border bg-surface-card/60 backdrop-blur text-text-primary hover:border-electric-cyan/70 hover:text-electric-cyan font-semibold text-sm tracking-wider uppercase transition-all hover:scale-105" href="#clientes">
-                <span class="material-symbols-outlined text-base">visibility</span>
-                <span>Ver outros projetos reais</span>
-              </a>
-            </div>
-
-            <!-- Destaques Rápidos de Confiança -->
-            <div class="reveal-on-scroll reveal-delay-4 mt-10 pt-6 border-t border-surface-border/60 flex flex-wrap items-center gap-6 text-xs font-mono text-text-muted">
-              <div class="flex items-center gap-2">
-                <span class="material-symbols-outlined text-electric-cyan text-base">verified</span>
-                <span>Sites de Alta Performance</span>
+            <div class="case-card__meta">
+              <div class="meta-box">
+                <span class="meta-box__label">Entrega</span>
+                <span class="meta-box__value">Portal Institucional</span>
               </div>
-              <div class="flex items-center gap-2">
-                <span class="material-symbols-outlined text-electric-cyan text-base">trending_up</span>
-                <span>Foco em Conversão</span>
+              <div class="meta-box">
+                <span class="meta-box__label">Objetivo</span>
+                <span class="meta-box__value">Autoridade Global</span>
               </div>
             </div>
+
+            <a class="case-card__link" href="https://ajamazonia.org" target="_blank" rel="noopener noreferrer">
+              <span>ajamazonia.org</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
+            </a>
           </div>
-
-          <!-- Coluna Direita: Mockup Interativo em Destaque da AJA -->
-          <div class="lg:col-span-6 w-full reveal-on-scroll reveal-delay-2">
-            <!-- Card de Destaque com Mockup Interativo -->
-            <article class="simulator-card spotlight-card rounded-3xl bg-surface-card border border-surface-border flex flex-col justify-between overflow-hidden group shadow-2xl relative" data-url="https://ajamazonia.org">
-              <div>
-                <!-- Vitrine do Mockup Interativo -->
-                <div class="relative w-full aspect-[16/10] sm:aspect-[16/9] bg-surface-subtle/80 flex items-center justify-center p-3 sm:p-6 border-b border-surface-border/60">
-                  
-                  <!-- Tag flutuante de categoria -->
-                  <div class="absolute top-4 left-4 z-20 flex items-center gap-2">
-                    <span class="px-3.5 py-1.5 rounded-full bg-surface-root/95 border border-surface-border text-[11px] font-mono font-semibold text-electric-cyan uppercase tracking-wider shadow-sm">
-                      Institucional & ESG
-                    </span>
-                    <span class="hidden sm:inline-block px-2.5 py-1 rounded-full bg-electric-cyan/15 border border-electric-cyan/40 text-[10px] font-mono font-bold text-electric-cyan uppercase tracking-wider">
-                      Case em Destaque
-                    </span>
-                  </div>
-
-                  <!-- Indicador de Status Interativo (Ao Vivo) -->
-                  <div class="absolute top-4 right-4 z-20">
-                    <div class="flex items-center gap-2 px-3 py-1.5 rounded-full bg-surface-root/95 border border-surface-border text-[11px] font-mono font-medium text-text-muted transition-colors group-hover:border-electric-cyan/40 shadow-sm">
-                      <span class="w-2 h-2 rounded-full bg-electric-cyan radar-beacon simulator-pulse"></span>
-                      <span class="simulator-status-text transition-colors">Passe o mouse ou role</span>
-                    </div>
-                  </div>
-
-                  <!-- Dica Flutuante Inferior de Scroll -->
-                  <div class="absolute bottom-3 left-3 z-20 pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                    <div class="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-surface-root/95 border border-surface-border/80 text-[10px] font-mono text-text-muted">
-                      <span class="material-symbols-outlined text-xs text-electric-cyan animate-bounce">mouse</span>
-                      <span>Role para navegar</span>
-                    </div>
-                  </div>
-
-                  <!-- Botão Direto para o Site -->
-                  <div class="absolute bottom-3 right-3 z-20">
-                    <a class="btn-shimmer inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-electric-cyan text-surface-root font-mono font-bold text-[11px] uppercase tracking-wider shadow-[0_4px_15px_rgba(0,210,255,0.4)] hover:bg-white hover:scale-105 transition-all group/btn"
-                       href="https://ajamazonia.org" rel="noopener noreferrer" target="_blank" title="Acessar o site ajamazonia.org">
-                      <span>Ver Site</span>
-                      <span class="material-symbols-outlined text-sm font-bold transition-transform group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5">north_east</span>
-                    </a>
-                  </div>
-
-                  <!-- Palco do Mockup -->
-                  <div class="simulator-stage rounded-xl overflow-hidden shadow-2xl cursor-pointer" data-target-url="https://ajamazonia.org">
-                    <div class="simulator-scaler">
-                      <!-- Projeção 3D da tela do Monitor -->
-                      <div class="simulator-screen-projection">
-                        <div class="simulator-progress-line"></div>
-                        <div class="simulator-glass-reflection"></div>
-                        <div class="simulator-screen-content">
-                          <img src="assets/aja-full-page-screenshot-opt.webp" alt="Simulação do site Aliança Jurídica pela Amazônia">
-                        </div>
-                      </div>
-
-                      <!-- Carcaça do Monitor (Overlay) -->
-                      <img src="assets/mockup_no_website.png" class="simulator-mockup-frame" alt="Monitor Mockup Aliança Jurídica pela Amazônia">
-                    </div>
-                  </div>
-                </div>
-
-                <!-- Conteúdo Descritivo -->
-                <div class="p-6 sm:p-8">
-                  <h3 class="text-2xl font-bold text-text-primary mb-3 group-hover:text-electric-cyan transition-colors">
-                    AJA — Aliança Jurídica pela Amazônia
-                  </h3>
-                  <p class="text-sm text-text-muted leading-relaxed font-light mb-6">
-                    Rede jurídica diversa e representativa que conecta advogados, pesquisadores, organizações da sociedade civil, clínicas de direito e coletivos de base para potencializar a justiça socioambiental, povos e territórios.
-                  </p>
-
-                  <!-- Destaques Rápidos -->
-                  <div class="grid grid-cols-2 gap-3 pt-5 border-t border-surface-border/60">
-                    <div class="p-3 rounded-xl bg-surface-subtle/60 border border-surface-border/40">
-                      <span class="block text-[11px] font-mono text-text-muted uppercase">Entrega</span>
-                      <span class="text-xs font-semibold text-text-primary">Portal de postagens</span>
-                    </div>
-                    <div class="p-3 rounded-xl bg-surface-subtle/60 border border-surface-border/40">
-                      <span class="block text-[11px] font-mono text-text-muted uppercase">Objetivo</span>
-                      <span class="text-xs font-semibold text-text-primary">Autoridade Global</span>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <!-- Rodapé do Card com Link -->
-              <div class="px-6 sm:px-8 pb-6 sm:pb-8 pt-0">
-                <a class="inline-flex items-center justify-between w-full pt-4 border-t border-surface-border/60 text-xs font-mono font-semibold text-text-muted group-hover:text-electric-cyan transition-colors"
-                  href="https://ajamazonia.org" rel="noopener noreferrer" target="_blank">
-                  <span>ajamazonia.org</span>
-                  <span class="material-symbols-outlined text-base group-hover:translate-x-1 group-hover:-translate-y-0.5 transition-transform">north_east</span>
-                </a>
-              </div>
-            </article>
-          </div>
-
-        </div>
+        </article>
       </div>
     </section>
 
-    <!-- ========================================== -->
-    <!-- 3. SEÇÃO SOBRE NÓS                        -->
-    <!-- ========================================== -->
-    <section class="py-24 sm:py-32 bg-surface-subtle border-t border-surface-border/60 relative overflow-hidden" id="sobre">
-      <div class="max-w-4xl mx-auto px-6 relative z-10">
-        <span class="reveal-on-scroll text-xs font-mono font-semibold tracking-widest text-electric-cyan uppercase block mb-3">SOBRE A HIWEB</span>
-        <h2 class="reveal-on-scroll reveal-delay-1 text-3xl sm:text-4xl font-extrabold text-text-primary tracking-tight mb-8">Mais que um site: uma máquina de atração de clientes</h2>
-        <div class="reveal-on-scroll reveal-delay-2 space-y-6 text-base sm:text-lg text-text-muted leading-relaxed font-light">
-          <p>
-            Ter apenas um site bonito não basta. Para uma empresa crescer no digital, ela precisa ser facilmente encontrada por quem tem interesse real em comprar e oferecer uma experiência rápida e convincente.
-          </p>
-          <p>
-            Na <strong>HiWeb</strong>, unimos desenvolvimento web e anúncios pagos (Meta Ads e Google Ads) de ponta a ponta. Você ganha tempo para focar na gestão da sua empresa enquanto cuidamos de posicionar sua marca com credibilidade e atrair novos contatos todos os dias.
-          </p>
+    <!-- =====================================================================
+         3. SOBRE A HIWEB
+         ===================================================================== -->
+    <section class="section section--subtle" id="sobre" aria-labelledby="sobre-title">
+      <div class="container about-grid">
+        <div class="founder-frame">
+          <img src="assets/vinicius-opt.webp" alt="Vinicius Gabriel, fundador da HiWeb" width="560" height="791" loading="lazy" decoding="async">
         </div>
-        
-        <!-- Destaque -->
-        <div class="reveal-on-scroll reveal-delay-3 quote-highlight my-10 pl-6 border-l-2 border-electric-cyan bg-surface-card/40 py-4 rounded-r-xl">
-          <blockquote class="text-lg sm:text-xl text-text-primary italic font-medium">“Nossa missão é fazer sua marca ser vista com autoridade e transformar a internet no principal canal de vendas da sua empresa.”
+
+        <div>
+          <span class="eyebrow">SOBRE A HIWEB</span>
+          <h2 id="sobre-title" class="h2">Mais que um site: uma estrutura completa de aquisição de clientes</h2>
+          <p class="lead-text">
+            Ter apenas um site bonito não basta. Para uma empresa crescer no digital, ela precisa ser encontrada por quem tem intenção real de compra e oferecer uma página rápida, clara e preparada para converter.
+          </p>
+          <p class="lead-text" style="margin-top: 1rem;">
+            À frente da <strong>HiWeb</strong>, <strong>Vinicius Gabriel</strong> une engenharia de desenvolvimento web, gestão de tráfego pago (Google Ads e Meta Ads) e rastreamento técnico de ponta a ponta.
+          </p>
+
+          <blockquote class="quote-box">
+            “Nossa missão é posicionar sua marca com autoridade técnica e transformar a internet em um canal previsível de novos contatos comerciais.”
           </blockquote>
-        </div>
-        <div class="reveal-on-scroll reveal-delay-4 pt-2">
-          <a class="inline-flex items-center gap-2 px-7 py-3 rounded-full border border-electric-cyan/70 text-electric-cyan hover:bg-electric-cyan hover:text-surface-root font-semibold text-xs uppercase tracking-wider transition-all group"
-            href="#contato">
-            <span>Fale com um Especialista</span>
-            <span class="material-symbols-outlined text-sm animated-arrow">arrow_forward</span>
-          </a>
+
+          <a class="btn btn--secondary" href="#contato">Falar com um Especialista</a>
         </div>
       </div>
     </section>
 
-    <!-- ========================================== -->
-    <!-- 4. SEÇÃO CLIENTES & CASES                  -->
-    <!-- ========================================== -->
-    <section class="py-24 sm:py-32 bg-surface-root border-t border-surface-border/60 relative overflow-hidden" id="clientes">
-      <!-- Glow decorativo sutil de fundo -->
-      <div class="ambient-glow-orb-2 top-1/2 left-1/2 pointer-events-none"></div>
-
-      <div class="max-w-7xl mx-auto px-6 relative z-10">
-        <!-- Cabeçalho da Seção -->
-        <div class="text-center max-w-3xl mx-auto mb-16 sm:mb-20 reveal-on-scroll">
-          <span class="text-xs font-mono font-semibold tracking-widest text-electric-cyan uppercase block mb-3">QUEM CONFIA NA HIWEB</span>
-          <h2 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-text-primary tracking-tight">Projetos reais, resultados concretos</h2>
-          <p class="mt-4 text-text-muted text-base sm:text-lg font-light leading-relaxed">Empresas e profissionais que confiaram na HiWeb para fortalecer sua autoridade online e gerar novas oportunidades de vendas.</p>
+    <!-- =====================================================================
+         4. PROJETOS & CASES REAIS
+         ===================================================================== -->
+    <section class="section" id="clientes" aria-labelledby="clientes-title">
+      <div class="container">
+        <div class="section-header section-header--center">
+          <span class="eyebrow">PORTFÓLIO REAL</span>
+          <h2 id="clientes-title" class="h2">Projetos estruturados para autoridade e vendas</h2>
+          <p class="lead-text">Empresas, indústrias e profissionais que confiaram na HiWeb para construir sua presença digital e gerar novas oportunidades.</p>
         </div>
 
-        <!-- Grid de Cases no Desktop com Mockup Inteiro (Sem Cortes) -->
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-stretch">
-          
-          <!-- CASE 1: Artemax -->
-          <article class="simulator-card spotlight-card rounded-3xl bg-surface-card border border-surface-border flex flex-col justify-between overflow-hidden group reveal-on-scroll reveal-delay-1" data-url="https://artemax.net.br">
-            <div>
-              <!-- Vitrine do Mockup Interativo -->
-              <div class="relative w-full aspect-[16/10] sm:aspect-[16/9] bg-surface-subtle/80 flex items-center justify-center p-3 sm:p-6 border-b border-surface-border/60">
-                
-                <!-- Tag flutuante de categoria -->
-                <div class="absolute top-4 left-4 z-20">
-                  <span class="px-3.5 py-1.5 rounded-full bg-surface-root/95 border border-surface-border text-[11px] font-mono font-semibold text-electric-cyan uppercase tracking-wider shadow-sm">
-                    Indústria & B2B
-                  </span>
-                </div>
-
-                <!-- Indicador de Status Interativo (Ao Vivo) -->
-                <div class="absolute top-4 right-4 z-20">
-                  <div class="flex items-center gap-2 px-3 py-1.5 rounded-full bg-surface-root/95 border border-surface-border text-[11px] font-mono font-medium text-text-muted transition-colors group-hover:border-electric-cyan/40 shadow-sm">
-                    <span class="w-2 h-2 rounded-full bg-electric-cyan radar-beacon simulator-pulse"></span>
-                    <span class="simulator-status-text transition-colors">Passe o mouse ou role</span>
-                  </div>
-                </div>
-
-                <!-- Dica Flutuante Inferior de Scroll -->
-                <div class="absolute bottom-3 left-3 z-20 pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                  <div class="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-surface-root/95 border border-surface-border/80 text-[10px] font-mono text-text-muted">
-                    <span class="material-symbols-outlined text-xs text-electric-cyan animate-bounce">mouse</span>
-                    <span>Role para navegar</span>
-                  </div>
-                </div>
-
-                <!-- Botão Direto para o Site -->
-                <div class="absolute bottom-3 right-3 z-20">
-                  <a class="btn-shimmer inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-electric-cyan text-surface-root font-mono font-bold text-[11px] uppercase tracking-wider shadow-[0_4px_15px_rgba(0,210,255,0.4)] hover:bg-white hover:scale-105 transition-all group/btn"
-                     href="https://artemax.net.br" rel="noopener noreferrer" target="_blank" title="Acessar o site artemax.net.br">
-                    <span>Ver Site</span>
-                    <span class="material-symbols-outlined text-sm font-bold transition-transform group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5">north_east</span>
-                  </a>
-                </div>
-
-                <!-- Palco do Mockup -->
-                <div class="simulator-stage rounded-xl overflow-hidden shadow-2xl cursor-pointer" data-target-url="https://artemax.net.br">
-                  <div class="simulator-scaler">
-                    <!-- Projeção 3D da tela do Monitor -->
-                    <div class="simulator-screen-projection">
-                      <div class="simulator-progress-line"></div>
-                      <div class="simulator-glass-reflection"></div>
-                      <div class="simulator-screen-content">
-                        <img src="assets/screencapture-artemax-net-br-2026-10-21-15_48_45.webp" alt="Simulação do site Artemax">
-                      </div>
-                    </div>
-
-                    <!-- Carcaça do Monitor (Overlay) -->
-                    <img src="assets/mockup_no_website.png" class="simulator-mockup-frame" alt="Monitor Mockup Artemax">
-                  </div>
-                </div>
-              </div>
-
-              <!-- Conteúdo Descritivo -->
-              <div class="p-6 sm:p-8">
-                <h3 class="text-2xl font-bold text-text-primary mb-3 group-hover:text-electric-cyan transition-colors">
-                  Artemax Ferramentas
-                </h3>
-                <p class="text-sm text-text-muted leading-relaxed font-light mb-6">
-                  Estruturação de catálogo industrial online, presença digital corporativa e gestão contínua de tráfego pago para soluções de usinagem (PCD e Metal Duro), com foco estratégico na captação de clientes e aumento de vendas.
-                </p>
-
-                <!-- Destaques Rápidos -->
-                <div class="grid grid-cols-2 gap-3 pt-5 border-t border-surface-border/60">
-                  <div class="p-3 rounded-xl bg-surface-subtle/60 border border-surface-border/40">
-                    <span class="block text-[11px] font-mono text-text-muted uppercase">Entrega</span>
-                    <span class="text-xs font-semibold text-text-primary">Site & Tráfego Pago</span>
-                  </div>
-                  <div class="p-3 rounded-xl bg-surface-subtle/60 border border-surface-border/40">
-                    <span class="block text-[11px] font-mono text-text-muted uppercase">Objetivo</span>
-                    <span class="text-xs font-semibold text-text-primary">Aumento de Vendas</span>
-                  </div>
-                </div>
+        <div class="grid-2">
+          <!-- Artemax -->
+          <article class="case-card">
+            <div class="case-card__media">
+              <img class="case-card__img" src="assets/artemax-display.webp" alt="Mockup do site Artemax Ferramentas" width="768" height="612" loading="lazy" decoding="async">
+              <div class="case-card__badges">
+                <span class="badge">Indústria &amp; B2B</span>
+                <span class="badge badge--accent">Site + Tráfego Pago</span>
               </div>
             </div>
-
-            <!-- Rodapé do Card com Link -->
-            <div class="px-6 sm:px-8 pb-6 sm:pb-8 pt-0">
-              <a class="inline-flex items-center justify-between w-full pt-4 border-t border-surface-border/60 text-xs font-mono font-semibold text-text-muted group-hover:text-electric-cyan transition-colors"
-                href="https://artemax.net.br" rel="noopener noreferrer" target="_blank">
+            <div class="case-card__body">
+              <h3 class="h3">Artemax Ferramentas</h3>
+              <p class="case-card__desc">
+                Estruturação de catálogo industrial online, presença digital corporativa e gestão contínua de tráfego pago para soluções de usinagem (PCD e Metal Duro), com foco na captação de cotações B2B.
+              </p>
+              <div class="case-card__meta">
+                <div class="meta-box">
+                  <span class="meta-box__label">Entrega</span>
+                  <span class="meta-box__value">Site &amp; Tráfego Pago</span>
+                </div>
+                <div class="meta-box">
+                  <span class="meta-box__label">Objetivo</span>
+                  <span class="meta-box__value">Captação B2B</span>
+                </div>
+              </div>
+              <a class="case-card__link" href="https://artemax.net.br" target="_blank" rel="noopener noreferrer">
                 <span>artemax.net.br</span>
-                <span class="material-symbols-outlined text-base group-hover:translate-x-1 group-hover:-translate-y-0.5 transition-transform">north_east</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
               </a>
             </div>
           </article>
 
-          <!-- CASE 2: Psicologia & Docência -->
-          <article class="simulator-card spotlight-card rounded-3xl bg-surface-card border border-surface-border flex flex-col justify-between overflow-hidden group reveal-on-scroll reveal-delay-2" data-url="https://psicologaemsinop.com">
-            <div>
-              <!-- Vitrine do Mockup Interativo -->
-              <div class="relative w-full aspect-[16/10] sm:aspect-[16/9] bg-surface-subtle/80 flex items-center justify-center p-3 sm:p-6 border-b border-surface-border/60">
-                
-                <!-- Tag flutuante de categoria -->
-                <div class="absolute top-4 left-4 z-20">
-                  <span class="px-3.5 py-1.5 rounded-full bg-surface-root/95 border border-surface-border text-[11px] font-mono font-semibold text-electric-cyan uppercase tracking-wider shadow-sm">
-                    Institucional & Acadêmico
-                  </span>
-                </div>
-
-                <!-- Indicador de Status Interativo (Ao Vivo) -->
-                <div class="absolute top-4 right-4 z-20">
-                  <div class="flex items-center gap-2 px-3 py-1.5 rounded-full bg-surface-root/95 border border-surface-border text-[11px] font-mono font-medium text-text-muted transition-colors group-hover:border-electric-cyan/40 shadow-sm">
-                    <span class="w-2 h-2 rounded-full bg-electric-cyan radar-beacon simulator-pulse"></span>
-                    <span class="simulator-status-text transition-colors">Passe o mouse ou role</span>
-                  </div>
-                </div>
-
-                <!-- Dica Flutuante Inferior de Scroll -->
-                <div class="absolute bottom-3 left-3 z-20 pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                  <div class="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-surface-root/95 border border-surface-border/80 text-[10px] font-mono text-text-muted">
-                    <span class="material-symbols-outlined text-xs text-electric-cyan animate-bounce">mouse</span>
-                    <span>Role para navegar</span>
-                  </div>
-                </div>
-
-                <!-- Botão Direto para o Site -->
-                <div class="absolute bottom-3 right-3 z-20">
-                  <a class="btn-shimmer inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-electric-cyan text-surface-root font-mono font-bold text-[11px] uppercase tracking-wider shadow-[0_4px_15px_rgba(0,210,255,0.4)] hover:bg-white hover:scale-105 transition-all group/btn"
-                     href="https://psicologaemsinop.com" rel="noopener noreferrer" target="_blank" title="Acessar o site psicologaemsinop.com">
-                    <span>Ver Site</span>
-                    <span class="material-symbols-outlined text-sm font-bold transition-transform group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5">north_east</span>
-                  </a>
-                </div>
-
-                <!-- Palco do Mockup -->
-                <div class="simulator-stage rounded-xl overflow-hidden shadow-2xl cursor-pointer" data-target-url="https://psicologaemsinop.com">
-                  <div class="simulator-scaler">
-                    <!-- Projeção 3D da tela do Monitor -->
-                    <div class="simulator-screen-projection">
-                      <div class="simulator-progress-line"></div>
-                      <div class="simulator-glass-reflection"></div>
-                      <div class="simulator-screen-content">
-                        <img src="assets/screencapture-psicologaemsinop.webp" alt="Simulação do site de Psicologia & Docência">
-                      </div>
-                    </div>
-
-                    <!-- Carcaça do Monitor (Overlay) -->
-                    <img src="assets/mockup_no_website.png" class="simulator-mockup-frame" alt="Monitor Mockup Psicologia & Docência">
-                  </div>
-                </div>
-              </div>
-
-              <!-- Conteúdo Descritivo -->
-              <div class="p-6 sm:p-8">
-                <h3 class="text-2xl font-bold text-text-primary mb-3 group-hover:text-electric-cyan transition-colors">
-                  Psicologia & Docência
-                </h3>
-                <p class="text-sm text-text-muted leading-relaxed font-light mb-6">
-                  Portal institucional e acadêmico desenvolvido para consolidar a autoridade profissional da psicóloga e docente universitária, reunindo biografia executiva, atuação no ensino superior, eixos de pesquisa e canais para bancas acadêmicas e consultorias.
-                </p>
-
-                <!-- Destaques Rápidos -->
-                <div class="grid grid-cols-2 gap-3 pt-5 border-t border-surface-border/60">
-                  <div class="p-3 rounded-xl bg-surface-subtle/60 border border-surface-border/40">
-                    <span class="block text-[11px] font-mono text-text-muted uppercase">Entrega</span>
-                    <span class="text-xs font-semibold text-text-primary">Site Institucional</span>
-                  </div>
-                  <div class="p-3 rounded-xl bg-surface-subtle/60 border border-surface-border/40">
-                    <span class="block text-[11px] font-mono text-text-muted uppercase">Objetivo</span>
-                    <span class="text-xs font-semibold text-text-primary">Autoridade & Docência</span>
-                  </div>
-                </div>
+          <!-- Psicologia & Docência -->
+          <article class="case-card">
+            <div class="case-card__media">
+              <img class="case-card__img" src="assets/psicologa-display.webp" alt="Mockup do site Psicologia e Docência" width="768" height="612" loading="lazy" decoding="async">
+              <div class="case-card__badges">
+                <span class="badge">Institucional &amp; Acadêmico</span>
               </div>
             </div>
-
-            <!-- Rodapé do Card com Link -->
-            <div class="px-6 sm:px-8 pb-6 sm:pb-8 pt-0">
-              <a class="inline-flex items-center justify-between w-full pt-4 border-t border-surface-border/60 text-xs font-mono font-semibold text-text-muted group-hover:text-electric-cyan transition-colors"
-                href="https://psicologaemsinop.com" rel="noopener noreferrer" target="_blank">
+            <div class="case-card__body">
+              <h3 class="h3">Psicologia &amp; Docência</h3>
+              <p class="case-card__desc">
+                Portal institucional e acadêmico desenvolvido para consolidar autoridade profissional, reunindo biografia executiva, atuação no ensino superior, eixos de pesquisa e canais para consultorias.
+              </p>
+              <div class="case-card__meta">
+                <div class="meta-box">
+                  <span class="meta-box__label">Entrega</span>
+                  <span class="meta-box__value">Site Institucional</span>
+                </div>
+                <div class="meta-box">
+                  <span class="meta-box__label">Objetivo</span>
+                  <span class="meta-box__value">Autoridade &amp; Docência</span>
+                </div>
+              </div>
+              <a class="case-card__link" href="https://psicologaemsinop.com" target="_blank" rel="noopener noreferrer">
                 <span>psicologaemsinop.com</span>
-                <span class="material-symbols-outlined text-base group-hover:translate-x-1 group-hover:-translate-y-0.5 transition-transform">north_east</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
               </a>
             </div>
           </article>
 
-          <!-- CASE 3: Allp Fit -->
-          <article class="simulator-card spotlight-card rounded-3xl bg-surface-card border border-surface-border flex flex-col justify-between overflow-hidden group reveal-on-scroll reveal-delay-3">
-            <div>
-              <!-- Vitrine do Mockup Interativo -->
-              <div class="relative w-full aspect-[16/10] sm:aspect-[16/9] bg-surface-subtle/80 flex items-center justify-center p-3 sm:p-6 border-b border-surface-border/60">
-                
-                <!-- Tag flutuante de categoria -->
-                <div class="absolute top-4 left-4 z-20">
-                  <span class="px-3.5 py-1.5 rounded-full bg-surface-root/95 border border-surface-border text-[11px] font-mono font-semibold text-electric-cyan uppercase tracking-wider shadow-sm">
-                    Fitness & Franquias
-                  </span>
-                </div>
-
-                <!-- Indicador de Status Interativo (Ao Vivo) -->
-                <div class="absolute top-4 right-4 z-20">
-                  <div class="flex items-center gap-2 px-3 py-1.5 rounded-full bg-surface-root/95 border border-surface-border text-[11px] font-mono font-medium text-text-muted transition-colors group-hover:border-electric-cyan/40 shadow-sm">
-                    <span class="w-2 h-2 rounded-full bg-electric-cyan radar-beacon simulator-pulse"></span>
-                    <span class="simulator-status-text transition-colors">Passe o mouse ou role</span>
-                  </div>
-                </div>
-
-                <!-- Dica Flutuante Inferior de Scroll -->
-                <div class="absolute bottom-3 left-3 z-20 pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                  <div class="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-surface-root/95 border border-surface-border/80 text-[10px] font-mono text-text-muted">
-                    <span class="material-symbols-outlined text-xs text-electric-cyan animate-bounce">mouse</span>
-                    <span>Role para navegar</span>
-                  </div>
-                </div>
-
-                <!-- Palco do Mockup -->
-                <div class="simulator-stage rounded-xl overflow-hidden shadow-2xl">
-                  <div class="simulator-scaler">
-                    <!-- Projeção 3D da tela do Monitor -->
-                    <div class="simulator-screen-projection">
-                      <div class="simulator-progress-line"></div>
-                      <div class="simulator-glass-reflection"></div>
-                      <div class="simulator-screen-content">
-                        <img src="assets/screencapture-allpfit-br-2023-07-20-22_39_45.webp" alt="Simulação do site Allp Fit Academia">
-                      </div>
-                    </div>
-
-                    <!-- Carcaça do Monitor (Overlay) -->
-                    <img src="assets/mockup_no_website.png" class="simulator-mockup-frame" alt="Monitor Mockup Allp Fit">
-                  </div>
-                </div>
+          <!-- Allp Fit -->
+          <article class="case-card">
+            <div class="case-card__media">
+              <img class="case-card__img" src="assets/allpfit-academias-display.webp" alt="Mockup do portal Allp Fit Academias" width="768" height="612" loading="lazy" decoding="async">
+              <div class="case-card__badges">
+                <span class="badge">Fitness &amp; Franquias</span>
               </div>
-
-              <!-- Conteúdo Descritivo -->
-              <div class="p-6 sm:p-8">
-                <h3 class="text-2xl font-bold text-text-primary mb-3 group-hover:text-electric-cyan transition-colors">
-                  Allp Fit — Rede de Academias
-                </h3>
-                <p class="text-sm text-text-muted leading-relaxed font-light mb-6">
-                  Portal corporativo e institucional desenvolvido em WordPress para a rede de academias Allp Fit, estruturado para apresentação de planos, unidades, modalidades e atração de novos alunos e franqueados.
-                </p>
-
-                <!-- Destaques Rápidos -->
-                <div class="grid grid-cols-2 gap-3 pt-5 border-t border-surface-border/60">
-                  <div class="p-3 rounded-xl bg-surface-subtle/60 border border-surface-border/40">
-                    <span class="block text-[11px] font-mono text-text-muted uppercase">Entrega</span>
-                    <span class="text-xs font-semibold text-text-primary">Site em WordPress</span>
-                  </div>
-                  <div class="p-3 rounded-xl bg-surface-subtle/60 border border-surface-border/40">
-                    <span class="block text-[11px] font-mono text-text-muted uppercase">Objetivo</span>
-                    <span class="text-xs font-semibold text-text-primary">Matrículas & Franquias</span>
-                  </div>
+            </div>
+            <div class="case-card__body">
+              <h3 class="h3">Allp Fit — Rede de Academias</h3>
+              <p class="case-card__desc">
+                Portal corporativo desenvolvido em WordPress para a rede de academias Allp Fit, estruturado para apresentação de planos, unidades, modalidades e atração de alunos e franqueados.
+              </p>
+              <div class="case-card__meta">
+                <div class="meta-box">
+                  <span class="meta-box__label">Entrega</span>
+                  <span class="meta-box__value">Portal em WordPress</span>
+                </div>
+                <div class="meta-box">
+                  <span class="meta-box__label">Objetivo</span>
+                  <span class="meta-box__value">Matrículas &amp; Franquias</span>
                 </div>
               </div>
             </div>
           </article>
 
-          <!-- CASE 4: Usinagem & Precisão -->
-          <article class="simulator-card spotlight-card rounded-3xl bg-surface-card border border-surface-border flex flex-col justify-between overflow-hidden group reveal-on-scroll reveal-delay-4" data-url="https://usinagemprecisaosinop.com.br/">
-            <div>
-              <!-- Vitrine do Mockup Interativo -->
-              <div class="relative w-full aspect-[16/10] sm:aspect-[16/9] bg-surface-subtle/80 flex items-center justify-center p-3 sm:p-6 border-b border-surface-border/60">
-                
-                <!-- Tag flutuante de categoria -->
-                <div class="absolute top-4 left-4 z-20">
-                  <span class="px-3.5 py-1.5 rounded-full bg-surface-root/95 border border-surface-border text-[11px] font-mono font-semibold text-electric-cyan uppercase tracking-wider shadow-sm">
-                    Usinagem & Indústria
-                  </span>
-                </div>
-
-                <!-- Indicador de Status Interativo (Ao Vivo) -->
-                <div class="absolute top-4 right-4 z-20">
-                  <div class="flex items-center gap-2 px-3 py-1.5 rounded-full bg-surface-root/95 border border-surface-border text-[11px] font-mono font-medium text-text-muted transition-colors group-hover:border-electric-cyan/40 shadow-sm">
-                    <span class="w-2 h-2 rounded-full bg-electric-cyan radar-beacon simulator-pulse"></span>
-                    <span class="simulator-status-text transition-colors">Passe o mouse ou role</span>
-                  </div>
-                </div>
-
-                <!-- Dica Flutuante Inferior de Scroll -->
-                <div class="absolute bottom-3 left-3 z-20 pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                  <div class="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-surface-root/95 border border-surface-border/80 text-[10px] font-mono text-text-muted">
-                    <span class="material-symbols-outlined text-xs text-electric-cyan animate-bounce">mouse</span>
-                    <span>Role para navegar</span>
-                  </div>
-                </div>
-
-                <!-- Botão Direto para o Site -->
-                <div class="absolute bottom-3 right-3 z-20">
-                  <a class="btn-shimmer inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-electric-cyan text-surface-root font-mono font-bold text-[11px] uppercase tracking-wider shadow-[0_4px_15px_rgba(0,210,255,0.4)] hover:bg-white hover:scale-105 transition-all group/btn"
-                     href="https://usinagemprecisaosinop.com.br/" rel="noopener noreferrer" target="_blank" title="Acessar o site usinagemprecisaosinop.com.br">
-                    <span>Ver Site</span>
-                    <span class="material-symbols-outlined text-sm font-bold transition-transform group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5">north_east</span>
-                  </a>
-                </div>
-
-                <!-- Palco do Mockup -->
-                <div class="simulator-stage rounded-xl overflow-hidden shadow-2xl cursor-pointer" data-target-url="https://usinagemprecisaosinop.com.br/">
-                  <div class="simulator-scaler">
-                    <!-- Projeção 3D da tela do Monitor -->
-                    <div class="simulator-screen-projection">
-                      <div class="simulator-progress-line"></div>
-                      <div class="simulator-glass-reflection"></div>
-                      <div class="simulator-screen-content">
-                        <img src="assets/Macbook-Air-1559x6002.webp" alt="Simulação do site Usinagem e Precisão">
-                      </div>
-                    </div>
-
-                    <!-- Carcaça do Monitor (Overlay) -->
-                    <img src="assets/mockup_no_website.png" class="simulator-mockup-frame" alt="Monitor Mockup Usinagem e Precisão">
-                  </div>
-                </div>
-              </div>
-
-              <!-- Conteúdo Descritivo -->
-              <div class="p-6 sm:p-8">
-                <h3 class="text-2xl font-bold text-text-primary mb-3 group-hover:text-electric-cyan transition-colors">
-                  Tornearia Usinagem &amp; Precisão
-                </h3>
-                <p class="text-sm text-text-muted leading-relaxed font-light mb-6">
-                  Site institucional e de captação desenvolvido para empresa de usinagem e manutenção industrial em Sinop-MT, apresentando serviços de torneamento convencional, CNC, fresagem e solda com solicitação direta de orçamento.
-                </p>
-
-                <!-- Destaques Rápidos -->
-                <div class="grid grid-cols-2 gap-3 pt-5 border-t border-surface-border/60">
-                  <div class="p-3 rounded-xl bg-surface-subtle/60 border border-surface-border/40">
-                    <span class="block text-[11px] font-mono text-text-muted uppercase">Entrega</span>
-                    <span class="text-xs font-semibold text-text-primary">Site Institucional</span>
-                  </div>
-                  <div class="p-3 rounded-xl bg-surface-subtle/60 border border-surface-border/40">
-                    <span class="block text-[11px] font-mono text-text-muted uppercase">Objetivo</span>
-                    <span class="text-xs font-semibold text-text-primary">Orçamentos &amp; Captação</span>
-                  </div>
-                </div>
+          <!-- Usinagem & Precisão -->
+          <article class="case-card">
+            <div class="case-card__media">
+              <img class="case-card__img" src="assets/usinagem-display.webp" alt="Mockup do site Tornearia Usinagem e Precisão" width="768" height="612" loading="lazy" decoding="async">
+              <div class="case-card__badges">
+                <span class="badge">Usinagem &amp; Indústria</span>
               </div>
             </div>
-
-            <!-- Rodapé do Card com Link -->
-            <div class="px-6 sm:px-8 pb-6 sm:pb-8 pt-0">
-              <a class="inline-flex items-center justify-between w-full pt-4 border-t border-surface-border/60 text-xs font-mono font-semibold text-text-muted group-hover:text-electric-cyan transition-colors"
-                href="https://usinagemprecisaosinop.com.br/" rel="noopener noreferrer" target="_blank">
+            <div class="case-card__body">
+              <h3 class="h3">Tornearia Usinagem &amp; Precisão</h3>
+              <p class="case-card__desc">
+                Site institucional e de captação desenvolvido para empresa de usinagem e manutenção industrial, apresentando serviços de torneamento convencional, CNC, fresagem e solda com orçamento direto.
+              </p>
+              <div class="case-card__meta">
+                <div class="meta-box">
+                  <span class="meta-box__label">Entrega</span>
+                  <span class="meta-box__value">Site Institucional</span>
+                </div>
+                <div class="meta-box">
+                  <span class="meta-box__label">Objetivo</span>
+                  <span class="meta-box__value">Orçamentos &amp; Captação</span>
+                </div>
+              </div>
+              <a class="case-card__link" href="https://usinagemprecisaosinop.com.br/" target="_blank" rel="noopener noreferrer">
                 <span>usinagemprecisaosinop.com.br</span>
-                <span class="material-symbols-outlined text-base group-hover:translate-x-1 group-hover:-translate-y-0.5 transition-transform">north_east</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
               </a>
             </div>
           </article>
-
         </div>
       </div>
     </section>
 
-    <!-- ========================================== -->
-    <!-- 5. SEÇÃO SERVIÇOS                         -->
-    <!-- ========================================== -->
-    <section class="py-24 sm:py-32 bg-surface-root border-t border-surface-border/60" id="servicos">
-      <div class="max-w-6xl mx-auto px-6">
-        <div class="mb-16 reveal-on-scroll">
-          <span class="text-xs font-mono font-semibold tracking-widest text-electric-cyan uppercase block mb-3">COMO PODEMOS AJUDAR</span>
-          <h2 class="text-3xl sm:text-4xl font-extrabold text-text-primary tracking-tight">Soluções pensadas para fazer seu negócio faturar mais</h2>
-          <p class="mt-3 text-text-muted text-base max-w-xl">Do anúncio certo ao site profissional que passa total credibilidade: cuidamos da presença digital da sua empresa de ponta a ponta.</p>
+    <!-- =====================================================================
+         5. SERVIÇOS
+         ===================================================================== -->
+    <section class="section section--subtle" id="servicos" aria-labelledby="servicos-title">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">COMO PODEMOS AJUDAR</span>
+          <h2 id="servicos-title" class="h2">Soluções integradas para atrair e converter clientes</h2>
+          <p class="lead-text">Do anúncio estratégico à página de alta velocidade e rastreamento técnico: cuidamos da aquisição digital da sua empresa de ponta a ponta.</p>
         </div>
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          
-          <!-- Card 1: Tráfego Pago -->
-          <div
-            class="spotlight-card reveal-on-scroll reveal-delay-1 p-8 rounded-2xl bg-surface-card border border-surface-border flex flex-col justify-between group">
-            <div>
-              <div
-                class="service-icon-box w-12 h-12 rounded-xl bg-electric-cyan/10 text-electric-cyan flex items-center justify-center mb-6 group-hover:bg-electric-cyan group-hover:text-surface-root transition-colors">
-                <span class="material-symbols-outlined text-2xl">trending_up</span>
-              </div>
-              <h3 class="text-xl font-bold text-text-primary mb-3 group-hover:text-electric-cyan transition-colors">Gestão de Tráfego Pago</h3>
-              <p class="text-sm text-text-muted leading-relaxed mb-6 font-light">Anúncios no Google, Instagram e Facebook que encontram clientes que já procuram pelo que você vende, aumentando contatos diários no seu comercial.</p>
-            </div>
-            <a class="inline-flex items-center gap-1.5 text-xs font-mono font-semibold text-electric-cyan hover:underline tracking-wider uppercase pt-4 border-t border-surface-border/60"
-              href="https://wa.me/5561994003108?text=Ol%C3%A1!%20Gostaria%20de%20falar%20sobre%20Tr%C3%A1fego%20Pago."
-              rel="noopener noreferrer" target="_blank">
-              <span>Falar sobre Tráfego</span>
-              <span class="material-symbols-outlined text-sm animated-arrow">arrow_forward</span>
-            </a>
-          </div>
 
-          <!-- Card 2: Otimização Google Maps / Google Meu Negócio -->
-          <div
-            class="spotlight-card reveal-on-scroll reveal-delay-2 p-8 rounded-2xl bg-surface-card border border-surface-border flex flex-col justify-between group">
+        <div class="grid-3">
+          <article class="service-card service-card--featured">
             <div>
-              <div
-                class="service-icon-box w-12 h-12 rounded-xl bg-electric-cyan/10 text-electric-cyan flex items-center justify-center mb-6 group-hover:bg-electric-cyan group-hover:text-surface-root transition-colors">
-                <span class="material-symbols-outlined text-2xl">pin_drop</span>
+              <div class="service-card__icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline><polyline points="17 6 23 6 23 12"></polyline></svg>
               </div>
-              <h3 class="text-xl font-bold text-text-primary mb-3 group-hover:text-electric-cyan transition-colors">Otimização de Perfil no Google Maps (Google Meu Negócio)</h3>
-              <p class="text-sm text-text-muted leading-relaxed mb-6 font-light">Mais ligações, mensagens e clientes na sua porta. Deixamos seu perfil no Google Maps 100% completo, profissional e bem posicionado para sua empresa ser a primeira escolha de quem busca pelo seu serviço na região.</p>
+              <h3 class="h3">Gestão de Tráfego Pago</h3>
+              <p class="service-card__text">Campanhas estruturadas no Google Ads e Meta Ads aliadas à página de conversão e rastreamento técnico (Pixel, CAPI e UTMs) para gerar leads qualificados.</p>
             </div>
-            <a class="inline-flex items-center gap-1.5 text-xs font-mono font-semibold text-electric-cyan hover:underline tracking-wider uppercase pt-4 border-t border-surface-border/60"
-              href="https://wa.me/5561994003108?text=Ol%C3%A1!%20Gostaria%20de%20falar%20sobre%20Google%20Meu%20Neg%C3%B3cio."
-              rel="noopener noreferrer" target="_blank">
+            <a class="service-card__cta" href="gestao-de-trafego/">
+              <span>Ver Estrutura Completa</span>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+            </a>
+          </article>
+
+          <article class="service-card">
+            <div>
+              <div class="service-card__icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="3" y1="9" x2="21" y2="9"></line><line x1="9" y1="21" x2="9" y2="9"></line></svg>
+              </div>
+              <h3 class="h3">Landing Pages de Conversão</h3>
+              <p class="service-card__text">Páginas ultrarrápidas, responsivas e projetadas exclusivamente para campanhas de anúncios — transformando cliques pagos em pedidos de orçamento.</p>
+            </div>
+            <a class="service-card__cta" href="gestao-de-trafego/#diagnostico">
+              <span>Solicitar Diagnóstico</span>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+            </a>
+          </article>
+
+          <article class="service-card">
+            <div>
+              <div class="service-card__icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+              </div>
+              <h3 class="h3">Google Meu Negócio (Maps)</h3>
+              <p class="service-card__text">Otimização completa do seu perfil no Google Maps para aumentar ligações, rotas e contatos qualificados de clientes que buscam sua solução na região.</p>
+            </div>
+            <a class="service-card__cta" href="#contato">
               <span>Falar sobre Google Maps</span>
-              <span class="material-symbols-outlined text-sm animated-arrow">arrow_forward</span>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
             </a>
-          </div>
+          </article>
 
-          <!-- Card 3: Landing Pages -->
-          <div
-            class="spotlight-card reveal-on-scroll reveal-delay-3 p-8 rounded-2xl bg-surface-card border border-surface-border flex flex-col justify-between group">
+          <article class="service-card">
             <div>
-              <div
-                class="service-icon-box w-12 h-12 rounded-xl bg-electric-cyan/10 text-electric-cyan flex items-center justify-center mb-6 group-hover:bg-electric-cyan group-hover:text-surface-root transition-colors">
-                <span class="material-symbols-outlined text-2xl">web</span>
+              <div class="service-card__icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
               </div>
-              <h3 class="text-xl font-bold text-text-primary mb-3 group-hover:text-electric-cyan transition-colors">Páginas de Vendas (Landing Pages)</h3>
-              <p class="text-sm text-text-muted leading-relaxed mb-6 font-light">Páginas de alta conversão criadas exclusivamente para campanhas de anúncios: diretas ao ponto e estruturadas para transformar visitantes em mensagens de orçamento.</p>
+              <h3 class="h3">Desenvolvimento Web</h3>
+              <p class="service-card__text">Sites institucionais, catálogos B2B e sistemas personalizados com código limpo, foco em Core Web Vitals e adaptação total para dispositivos móveis.</p>
             </div>
-            <a class="inline-flex items-center gap-1.5 text-xs font-mono font-semibold text-electric-cyan hover:underline tracking-wider uppercase pt-4 border-t border-surface-border/60"
-              href="https://wa.me/5561994003108?text=Ol%C3%A1!%20Gostaria%20de%20falar%20sobre%20Landing%20Pages."
-              rel="noopener noreferrer" target="_blank">
-              <span>Falar sobre Landing Pages</span>
-              <span class="material-symbols-outlined text-sm animated-arrow">arrow_forward</span>
-            </a>
-          </div>
-
-          <!-- Card 4: Produção e Edição Audiovisual -->
-          <div
-            class="spotlight-card reveal-on-scroll reveal-delay-4 p-8 rounded-2xl bg-surface-card border border-surface-border flex flex-col justify-between group">
-            <div>
-              <div
-                class="service-icon-box w-12 h-12 rounded-xl bg-electric-cyan/10 text-electric-cyan flex items-center justify-center mb-6 group-hover:bg-electric-cyan group-hover:text-surface-root transition-colors">
-                <span class="material-symbols-outlined text-2xl">movie</span>
-              </div>
-              <h3 class="text-xl font-bold text-text-primary mb-3 group-hover:text-electric-cyan transition-colors">Vídeos para Redes e Anúncios</h3>
-              <p class="text-sm text-text-muted leading-relaxed mb-6 font-light">Edição dinâmica de vídeos para Instagram (Reels), TikTok e YouTube, feita para prender a atenção do público e valorizar seus produtos ou serviços.</p>
-            </div>
-            <a class="inline-flex items-center gap-1.5 text-xs font-mono font-semibold text-electric-cyan hover:underline tracking-wider uppercase pt-4 border-t border-surface-border/60"
-              href="https://wa.me/5561994003108?text=Ol%C3%A1!%20Gostaria%20de%20falar%20sobre%20Audiovisual."
-              rel="noopener noreferrer" target="_blank">
-              <span>Falar sobre Vídeos</span>
-              <span class="material-symbols-outlined text-sm animated-arrow">arrow_forward</span>
-            </a>
-          </div>
-
-          <!-- Card 5: Manutenção e Suporte -->
-          <div
-            class="spotlight-card reveal-on-scroll reveal-delay-5 p-8 rounded-2xl bg-surface-card border border-surface-border flex flex-col justify-between group">
-            <div>
-              <div
-                class="service-icon-box w-12 h-12 rounded-xl bg-electric-cyan/10 text-electric-cyan flex items-center justify-center mb-6 group-hover:bg-electric-cyan group-hover:text-surface-root transition-colors">
-                <span class="material-symbols-outlined text-2xl">settings_suggest</span>
-              </div>
-              <h3 class="text-xl font-bold text-text-primary mb-3 group-hover:text-electric-cyan transition-colors">Manutenção e Segurança</h3>
-              <p class="text-sm text-text-muted leading-relaxed mb-6 font-light">Acompanhamento contínuo para manter seu site sempre no ar, protegido contra vírus, com carregamento rápido e pronto para receber visitas.</p>
-            </div>
-            <a class="inline-flex items-center gap-1.5 text-xs font-mono font-semibold text-electric-cyan hover:underline tracking-wider uppercase pt-4 border-t border-surface-border/60"
-              href="https://wa.me/5561994003108?text=Ol%C3%A1!%20Gostaria%20de%20falar%20sobre%20Otimiza%C3%A7%C3%A3o."
-              rel="noopener noreferrer" target="_blank">
-              <span>Falar sobre Suporte</span>
-              <span class="material-symbols-outlined text-sm animated-arrow">arrow_forward</span>
-            </a>
-          </div>
-
-          <!-- Card 6: Desenvolvimento Web -->
-          <div
-            class="spotlight-card reveal-on-scroll reveal-delay-6 p-8 rounded-2xl bg-surface-card border border-surface-border flex flex-col justify-between group">
-            <div>
-              <div
-                class="service-icon-box w-12 h-12 rounded-xl bg-electric-cyan/10 text-electric-cyan flex items-center justify-center mb-6 group-hover:bg-electric-cyan group-hover:text-surface-root transition-colors">
-                <span class="material-symbols-outlined text-2xl">code</span>
-              </div>
-              <h3 class="text-xl font-bold text-text-primary mb-3 group-hover:text-electric-cyan transition-colors">Desenvolvimento Web</h3>
-              <p class="text-sm text-text-muted leading-relaxed mb-6 font-light">Sites institucionais e sistemas personalizados, rápidos e 100% adaptados para celulares, transmitindo autoridade e seriedade para a sua marca.</p>
-            </div>
-            <a class="inline-flex items-center gap-1.5 text-xs font-mono font-semibold text-electric-cyan hover:underline tracking-wider uppercase pt-4 border-t border-surface-border/60"
-              href="https://wa.me/5561994003108?text=Ol%C3%A1!%20Gostaria%20de%20falar%20sobre%20Desenvolvimento%20Web."
-              rel="noopener noreferrer" target="_blank">
+            <a class="service-card__cta" href="#contato">
               <span>Falar sobre Criação de Sites</span>
-              <span class="material-symbols-outlined text-sm animated-arrow">arrow_forward</span>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
             </a>
-          </div>
+          </article>
+
+          <article class="service-card">
+            <div>
+              <div class="service-card__icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="23 7 16 12 23 17 23 7"></polygon><rect x="1" y="5" width="15" height="14" rx="2" ry="2"></rect></svg>
+              </div>
+              <h3 class="h3">Vídeos para Redes e Anúncios</h3>
+              <p class="service-card__text">Edição dinâmica de criativos em vídeo para Instagram (Reels), YouTube e anúncios pagos, estruturada para reter atenção e valorizar sua oferta.</p>
+            </div>
+            <a class="service-card__cta" href="#contato">
+              <span>Falar sobre Vídeos</span>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+            </a>
+          </article>
+
+          <article class="service-card">
+            <div>
+              <div class="service-card__icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+              </div>
+              <h3 class="h3">Manutenção &amp; Performance</h3>
+              <p class="service-card__text">Acompanhamento técnico contínuo para manter seu site seguro, atualizado, estável e com carregamento veloz em qualquer conexão mobile.</p>
+            </div>
+            <a class="service-card__cta" href="#contato">
+              <span>Falar sobre Suporte</span>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+            </a>
+          </article>
         </div>
       </div>
     </section>
 
-    <!-- ========================================== -->
-    <!-- 6. CONTATO / ORÇAMENTO                    -->
-    <!-- ========================================== -->
-    <section class="py-24 sm:py-32 bg-surface-subtle border-t border-surface-border/60 relative overflow-hidden" id="contato">
-      <div class="max-w-5xl mx-auto px-6 relative z-10">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
-          <!-- Informações de Contato Direto -->
-          <div class="lg:col-span-5 space-y-6 reveal-on-scroll reveal-left">
-            <div>
-              <span
-                class="text-xs font-mono font-semibold tracking-widest text-electric-cyan uppercase block mb-3">ATENDIMENTO</span>
-              <h2 class="text-3xl sm:text-4xl font-extrabold text-text-primary tracking-tight">Pronto para dar o próximo passo?</h2>
-              <p class="mt-4 text-text-muted text-sm sm:text-base leading-relaxed font-light">Conte-nos sobre o seu momento atual. Vamos analisar seu negócio e propor a estratégia ideal para você atrair mais clientes na internet.</p>
-            </div>
-            <div class="space-y-4 pt-4">
-              <a class="spotlight-card flex items-center gap-4 p-4 rounded-xl bg-surface-card border border-surface-border hover:border-electric-cyan transition-colors group"
-                href="https://wa.me/5561994003108" rel="noopener noreferrer" target="_blank">
-                <span class="material-symbols-outlined text-2xl text-electric-cyan transition-transform group-hover:scale-110">chat</span>
-                <div>
-                  <span class="text-[11px] font-mono text-text-muted uppercase block">WhatsApp Comercial</span>
-                  <span
-                    class="text-sm font-bold text-text-primary group-hover:text-electric-cyan transition-colors">(61)
-                    99400-3108</span>
-                </div>
-              </a>
+    <!-- =====================================================================
+         6. CONTATO / ORÇAMENTO
+         ===================================================================== -->
+    <section class="section" id="contato" aria-labelledby="contato-title">
+      <div class="container contact-grid">
+        <div>
+          <span class="eyebrow">ATENDIMENTO</span>
+          <h2 id="contato-title" class="h2">Pronto para estruturar o próximo passo da sua empresa?</h2>
+          <p class="lead-text">
+            Conte-nos sobre o seu momento atual. Vamos analisar sua estrutura digital e propor um plano objetivo para atrair clientes qualificados.
+          </p>
 
-              <a class="spotlight-card flex items-center gap-4 p-4 rounded-xl bg-surface-card border border-surface-border hover:border-electric-cyan transition-colors group"
-                href="https://www.linkedin.com/in/deviniciusg/" rel="noopener noreferrer"
-                target="_blank">
-                <span class="material-symbols-outlined text-2xl text-electric-cyan transition-transform group-hover:scale-110">link</span>
-                <div>
-                  <span class="text-[11px] font-mono text-text-muted uppercase block">LinkedIn</span>
-                  <span
-                    class="text-sm font-semibold text-text-primary group-hover:text-electric-cyan transition-colors">Vinicius Gabriel</span>
-                </div>
-              </a>
-            </div>
-          </div>
+          <div class="contact-links">
+            <a class="contact-channel" href="https://wa.me/5561994003108?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20HiWeb%20e%20gostaria%20de%20falar%20sobre%20um%20projeto." target="_blank" rel="noopener noreferrer">
+              <svg class="contact-channel__icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
+              <div>
+                <span class="contact-channel__label">WhatsApp Comercial</span>
+                <span class="contact-channel__value">(61) 99400-3108</span>
+              </div>
+            </a>
 
-          <!-- Formulário -->
-          <div class="lg:col-span-7 reveal-on-scroll reveal-right">
-            <div class="p-8 sm:p-10 rounded-2xl bg-surface-card border border-surface-border">
-              <h3 class="text-xl font-bold text-text-primary mb-2">Solicitar contato</h3>
-              <p class="text-xs sm:text-sm text-text-muted mb-6">Preencha os campos abaixo para conversar diretamente conosco sobre o seu projeto.</p>
-              <form class="space-y-4"
-                onsubmit="event.preventDefault(); const n = document.getElementById('nome').value; const s = document.getElementById('servico').value; window.open('https://wa.me/5561994003108?text=' + encodeURIComponent('Olá! Me chamo ' + n + ' e gostaria de conversar sobre o serviço: ' + s), '_blank');">
-                <div>
-                  <label class="block text-xs font-semibold text-text-muted uppercase tracking-wider mb-2"
-                    for="nome">Seu Nome ou Empresa *</label>
-                  <input
-                    class="form-input-animated w-full px-4 py-3 rounded-lg bg-surface-root border border-surface-border text-text-primary text-sm focus:border-electric-cyan focus:outline-none transition-colors"
-                    id="nome" placeholder="Ex.: Pedro Silva (Empresa Y)" required="" type="text">
-                </div>
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  <div>
-                    <label class="block text-xs font-semibold text-text-muted uppercase tracking-wider mb-2"
-                      for="whatsapp">WhatsApp com DDD *</label>
-                    <input
-                      class="form-input-animated w-full px-4 py-3 rounded-lg bg-surface-root border border-surface-border text-text-primary text-sm focus:border-electric-cyan focus:outline-none transition-colors"
-                      id="whatsapp" placeholder="(61) 99999-9999" required="" type="tel">
-                  </div>
-                  <div>
-                    <label class="block text-xs font-semibold text-text-muted uppercase tracking-wider mb-2"
-                      for="email">E-mail *</label>
-                    <input
-                      class="form-input-animated w-full px-4 py-3 rounded-lg bg-surface-root border border-surface-border text-text-primary text-sm focus:border-electric-cyan focus:outline-none transition-colors"
-                      id="email" placeholder="seuemail@empresa.com" required="" type="email">
-                  </div>
-                </div>
-                <div>
-                  <label class="block text-xs font-semibold text-text-muted uppercase tracking-wider mb-2"
-                    for="servico">Serviço de interesse *</label>
-                  <select
-                    class="form-input-animated w-full px-4 py-3 rounded-lg bg-surface-root border border-surface-border text-text-primary text-sm focus:border-electric-cyan focus:outline-none transition-colors"
-                    id="servico" required="">
-                    <option disabled="" selected="" value="">Selecione o serviço principal</option>
-                    <option value="Gestão de tráfego pago">Gestão de tráfego pago (Anúncios online)</option>
-                    <option value="Google Meu Negócio">Otimização no Google Maps (Google Meu Negócio)</option>
-                    <option value="Criação de landing page">Criação de página de vendas (Landing page)</option>
-                    <option value="Edição de material em vídeo ou audio">Edição de vídeos para redes sociais</option>
-                    <option value="Manutenção e Otimização de sites">Manutenção e suporte para sites</option>
-                    <option value="Desenvolvimento web">Desenvolvimento de sites ou sistemas</option>
-                    <option value="Outro">Outro</option>
-                  </select>
-                </div>
-                <div class="pt-3">
-                  <button
-                    class="btn-shimmer btn-pulse-glow w-full py-4 rounded-lg bg-electric-cyan text-surface-root font-bold text-xs uppercase tracking-wider hover:bg-white hover:scale-[1.02] active:scale-[0.98] transition-all shadow-[0_4px_15px_rgba(0,210,255,0.3)] hover:shadow-[0_4px_25px_rgba(0,210,255,0.6)]"
-                    type="submit">
-                    Solicitar Análise Gratuita
-                  </button>
-                </div>
-              </form>
-            </div>
+            <a class="contact-channel" href="mailto:fale@hiweb.com.br">
+              <svg class="contact-channel__icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+              <div>
+                <span class="contact-channel__label">E-mail</span>
+                <span class="contact-channel__value">fale@hiweb.com.br</span>
+              </div>
+            </a>
+
+            <a class="contact-channel" href="https://www.linkedin.com/in/deviniciusg/" target="_blank" rel="noopener noreferrer">
+              <svg class="contact-channel__icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>
+              <div>
+                <span class="contact-channel__label">LinkedIn</span>
+                <span class="contact-channel__value">Vinicius Gabriel</span>
+              </div>
+            </a>
           </div>
+        </div>
+
+        <div class="form-card">
+          <h3 class="h3">Solicitar Análise Gratuita</h3>
+          <p class="case-card__desc" style="margin-bottom: 1.5rem;">Preencha os campos abaixo para registrarmos seu pedido e iniciarmos o atendimento.</p>
+
+          <form id="home-contact-form" novalidate>
+            <div class="form-grid">
+              <div class="form-grid form-grid--2">
+                <div class="field">
+                  <label class="field__label" for="nome">Seu nome completo *</label>
+                  <input class="field__input" id="nome" name="nome" type="text" autocomplete="name" placeholder="Ex.: Pedro Silva" required>
+                  <span class="field__error" id="nome-error" role="alert"></span>
+                </div>
+                <div class="field">
+                  <label class="field__label" for="empresa">Nome da empresa *</label>
+                  <input class="field__input" id="empresa" name="empresa" type="text" autocomplete="organization" placeholder="Ex.: Empresa Y" required>
+                  <span class="field__error" id="empresa-error" role="alert"></span>
+                </div>
+              </div>
+
+              <div class="form-grid form-grid--2">
+                <div class="field">
+                  <label class="field__label" for="whatsapp">WhatsApp com DDD *</label>
+                  <input class="field__input" id="whatsapp" name="whatsapp" type="tel" inputmode="tel" autocomplete="tel" placeholder="(61) 99999-9999" required>
+                  <span class="field__error" id="whatsapp-error" role="alert"></span>
+                </div>
+                <div class="field">
+                  <label class="field__label" for="email">E-mail *</label>
+                  <input class="field__input" id="email" name="email" type="email" autocomplete="email" placeholder="contato@empresa.com.br" required>
+                  <span class="field__error" id="email-error" role="alert"></span>
+                </div>
+              </div>
+
+              <div class="field">
+                <label class="field__label" for="servico">Serviço de interesse *</label>
+                <select class="field__select" id="servico" name="servico" required>
+                  <option value="">Selecione o serviço principal</option>
+                  <option value="Gestao de trafego pago">Gestão de Tráfego Pago (Google Ads &amp; Meta Ads)</option>
+                  <option value="Criacao de landing page">Criação de Landing Page de Conversão</option>
+                  <option value="Google Meu Negocio">Otimização no Google Maps (Google Meu Negócio)</option>
+                  <option value="Desenvolvimento web">Desenvolvimento de Sites ou Sistemas</option>
+                  <option value="Edicao de video">Vídeos para Redes e Anúncios</option>
+                  <option value="Manutencao e performance">Manutenção e Otimização de Sites</option>
+                  <option value="Outro">Outro</option>
+                </select>
+                <span class="field__error" id="servico-error" role="alert"></span>
+              </div>
+
+              <div class="field">
+                <label class="checkbox-field">
+                  <input class="checkbox-field__input" id="lgpd_consent" name="lgpd_consent" type="checkbox" required>
+                  <span class="checkbox-field__label">
+                    Concordo com a <a href="privacidade/" target="_blank" rel="noopener noreferrer">Política de Privacidade</a> e autorizo o contato da HiWeb via WhatsApp/e-mail.
+                  </span>
+                </label>
+                <span class="field__error" id="lgpd_consent-error" role="alert"></span>
+              </div>
+
+              <button id="home-submit-btn" class="btn btn--primary btn--full" type="submit">
+                Solicitar Análise Gratuita
+              </button>
+              <p id="home-form-status" class="form-status" aria-live="polite"></p>
+            </div>
+          </form>
         </div>
       </div>
     </section>
   </main>
 
-  <!-- ========================================== -->
-  <!-- 7. RODAPÉ                                 -->
-  <!-- ========================================== -->
-  <footer class="w-full bg-surface-root border-t border-surface-border/60 py-10 reveal-on-scroll">
-    <div class="max-w-6xl mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-6">
-      <div class="flex items-center gap-4">
-        <img alt="HiWeb Logo" class="h-8 w-auto object-contain"
-          src="assets/logo1x1.png">
-        <span class="text-xs text-text-muted font-mono">© HiWeb. Todos os direitos reservados. | WhatsApp (61) 99400-3108</span>
+  <!-- =====================================================================
+       7. RODAPÉ
+       ===================================================================== -->
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <div class="site-footer__brand">
+        <img class="brand-mark__img" src="assets/logo-72.webp" alt="Logo HiWeb" width="36" height="36" loading="lazy" decoding="async" style="width: 1.75rem; height: 1.75rem;">
+        <span>© 2026 HiWeb — Todos os direitos reservados • CNPJ: 69.469.603/0001-33</span>
       </div>
-      <nav class="flex items-center gap-6 text-xs text-text-muted font-medium">
-        <a class="nav-link-animated hover:text-electric-cyan transition-colors" href="#inicio">Início</a>
-        <a class="nav-link-animated hover:text-electric-cyan transition-colors" href="#sobre">Sobre Nós</a>
-        <a class="nav-link-animated hover:text-electric-cyan transition-colors" href="#clientes">Clientes</a>
-        <a class="nav-link-animated hover:text-electric-cyan transition-colors" href="#servicos">Serviços</a>
-        <a class="nav-link-animated hover:text-electric-cyan transition-colors" href="#contato">Contato</a>
+
+      <nav class="site-footer__links" aria-label="Links do rodapé">
+        <a href="gestao-de-trafego/">Tráfego Pago</a>
+        <a href="privacidade/">Privacidade</a>
+        <a href="termos/">Termos de Uso</a>
+        <a href="mailto:fale@hiweb.com.br">fale@hiweb.com.br</a>
       </nav>
     </div>
   </footer>
 
-  <!-- ========================================== -->
-  <!-- BOTÃO FLUTUANTE DO WHATSAPP               -->
-  <!-- ========================================== -->
-  <a class="floating-whatsapp" href="https://wa.me/5561994003108?text=Ol%C3%A1!%20Gostaria%20de%20conversar%20sobre%20meu%20projeto." id="floating-whatsapp" rel="noopener noreferrer" target="_blank" title="Falar no WhatsApp">
-    <span class="floating-whatsapp-radar"></span>
-    <span class="material-symbols-outlined text-xl">chat</span>
-    <span>WhatsApp Rápido</span>
-  </a>
+  <!-- =====================================================================
+       BANNER DE CONSENTIMENTO LGPD / CONSENT MODE V2
+       ===================================================================== -->
+  <div id="cookie-banner" class="cookie-banner" role="dialog" aria-live="polite" aria-label="Preferências de cookies" hidden>
+    <p class="cookie-banner__text">
+      Utilizamos cookies para medição de desempenho e campanhas, conforme nossa <a href="privacidade/" target="_blank" rel="noopener noreferrer">Política de Privacidade</a>.
+    </p>
+    <div class="cookie-banner__actions">
+      <button id="cookie-essential" class="btn-cookie" type="button">Apenas essenciais</button>
+      <button id="cookie-accept" class="btn-cookie btn-cookie--accept" type="button">Aceitar cookies</button>
+    </div>
+  </div>
 
-  <!-- ========================================== -->
-  <!-- SCRIPTS: INTERATIVIDADE & ANIMAÇÕES        -->
-  <!-- ========================================== -->
-  <script>
-    (function () {
-      // 1. Barra de Progresso de Rolagem & Cabeçalho Dinâmico & Botão Flutuante
-      const progressBar = document.getElementById('scroll-progress-bar');
-      const header = document.querySelector('.site-header');
-      const floatingWa = document.getElementById('floating-whatsapp');
-
-      function handleScroll() {
-        const scrollTop = window.scrollY || document.documentElement.scrollTop;
-        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-        
-        // Progresso
-        if (progressBar && docHeight > 0) {
-          const progressPercent = Math.min(100, Math.max(0, (scrollTop / docHeight) * 100));
-          progressBar.style.width = progressPercent + '%';
-        }
-
-        // Header scrolled
-        if (header) {
-          if (scrollTop > 30) {
-            header.classList.add('scrolled');
-          } else {
-            header.classList.remove('scrolled');
-          }
-        }
-
-        // WhatsApp Flutuante
-        if (floatingWa) {
-          if (scrollTop > 220) {
-            floatingWa.classList.add('is-visible');
-          } else {
-            floatingWa.classList.remove('is-visible');
-          }
-        }
-      }
-
-      window.addEventListener('scroll', handleScroll, { passive: true });
-      handleScroll();
-
-      // 2. Sistema de Revelação ao Rolar (Scroll Reveal via IntersectionObserver)
-      const revealItems = document.querySelectorAll('.reveal-on-scroll');
-      if ('IntersectionObserver' in window) {
-        const revealObserver = new IntersectionObserver((entries, observer) => {
-          entries.forEach(entry => {
-            if (entry.isIntersecting) {
-              entry.target.classList.add('is-revealed');
-              observer.unobserve(entry.target);
-            }
-          });
-        }, {
-          threshold: 0.1,
-          rootMargin: '0px 0px -30px 0px'
-        });
-
-        revealItems.forEach(item => revealObserver.observe(item));
-      } else {
-        revealItems.forEach(item => item.classList.add('is-revealed'));
-      }
-
-      // 3. Efeito Spotlight nos Cards (Glow que segue a posição do cursor)
-      const spotlightCards = document.querySelectorAll('.spotlight-card');
-      spotlightCards.forEach(card => {
-        card.addEventListener('mousemove', (e) => {
-          const rect = card.getBoundingClientRect();
-          const x = e.clientX - rect.left;
-          const y = e.clientY - rect.top;
-          card.style.setProperty('--mouse-x', `${x}px`);
-          card.style.setProperty('--mouse-y', `${y}px`);
-        });
-      });
-
-      // 4. Inicializador do Simulador Interativo
-      function initSiteSimulators() {
-        const cards = document.querySelectorAll('.simulator-card');
-        if (!cards.length) return;
-
-        // Desativa a rolagem automática em dispositivos touch/Android/iOS propensos a glitch de GPU
-        const disableAutoScroll =
-          window.matchMedia('(hover: none), (pointer: coarse)').matches ||
-          /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini|MIUI|HyperOS|Redmi|POCO|Xiaomi/i.test(navigator.userAgent);
-
-        cards.forEach((card) => {
-          const stage = card.querySelector('.simulator-stage');
-          const scaler = card.querySelector('.simulator-scaler');
-          const content = card.querySelector('.simulator-screen-content');
-          const img = card.querySelector('.simulator-screen-content img');
-          const progress = card.querySelector('.simulator-progress-line');
-          const statusText = card.querySelector('.simulator-status-text');
-          const pulseDot = card.querySelector('.simulator-pulse');
-
-          if (!stage || !scaler || !content || !img) return;
-
-          if (disableAutoScroll && statusText) {
-            const hasUrl = stage.getAttribute('data-target-url') || card.getAttribute('data-url');
-            statusText.textContent = hasUrl ? 'Toque para abrir' : 'Prévia do Site';
-          }
-
-          // Responsividade pixel-perfect com escala dinâmica
-          function updateScale() {
-            const stageWidth = stage.clientWidth;
-            if (stageWidth > 0) {
-              const scale = stageWidth / 768;
-              scaler.style.transform = `scale(${scale})`;
-            }
-          }
-          window.addEventListener('resize', updateScale);
-          window.addEventListener('load', updateScale);
-          if (window.ResizeObserver) {
-            new ResizeObserver(updateScale).observe(stage);
-          }
-          updateScale();
-
-          // Física e animação de rolagem suave (Lerp) com pausa fora da tela e deltaTime
-          let currentY = 0;
-          let targetY = 0;
-          let maxScroll = 6000;
-          let isHovered = false;
-          let userInteracted = false;
-          let autoScrollSpeed = 6;
-          let resumeAutoTimer = null;
-          let isLooping = false;
-          let isVisible = true;
-          let rafId = null;
-          let lastTime = 0;
-
-          function calcMaxScroll() {
-            const renderedHeight = (img.naturalWidth && img.naturalHeight)
-              ? (1920 / img.naturalWidth) * img.naturalHeight
-              : (img.naturalHeight || 0);
-            if (renderedHeight > 1200) {
-              maxScroll = renderedHeight - 1200;
-              autoScrollSpeed = Math.max(4.5, Math.min(8.5, maxScroll / 750));
-            }
-            updateScale();
-          }
-
-          if (img.complete && img.naturalHeight) {
-            calcMaxScroll();
-          } else {
-            img.addEventListener('load', calcMaxScroll);
-          }
-
-          function stopTick() {
-            if (rafId !== null) {
-              cancelAnimationFrame(rafId);
-              rafId = null;
-            }
-            lastTime = 0;
-          }
-
-          function ensureRunning() {
-            if (rafId === null && isVisible) {
-              lastTime = 0;
-              rafId = requestAnimationFrame(tick);
-            }
-          }
-
-          if ('IntersectionObserver' in window) {
-            const visObserver = new IntersectionObserver((entries) => {
-              entries.forEach((entry) => {
-                isVisible = entry.isIntersecting;
-                if (!isVisible) {
-                  isHovered = false;
-                  userInteracted = false;
-                  clearTimeout(resumeAutoTimer);
-                  stopTick();
-                } else if (isHovered || Math.abs(targetY - currentY) >= 0.1) {
-                  ensureRunning();
-                }
-              });
-            }, { threshold: 0.05 });
-            visObserver.observe(card);
-          }
-
-          // Loop de renderização normalizado por deltaTime (60Hz / 120Hz)
-          function tick(now) {
-            rafId = null;
-            if (!isVisible) return;
-
-            if (!scaler.style.transform && stage.clientWidth > 0) {
-              updateScale();
-            }
-
-            const dt = lastTime ? Math.min(3, (now - lastTime) / 16.6667) : 1;
-            lastTime = now;
-
-            if (!disableAutoScroll && isHovered && !userInteracted && !isLooping) {
-              targetY += autoScrollSpeed * dt;
-              if (targetY >= maxScroll) {
-                targetY = maxScroll;
-                isLooping = true;
-                setTimeout(() => {
-                  if (isHovered && !userInteracted && isVisible) {
-                    targetY = 0;
-                    ensureRunning();
-                    setTimeout(() => {
-                      isLooping = false;
-                    }, 800);
-                  } else {
-                    isLooping = false;
-                  }
-                }, 1800);
-              }
-            }
-
-            const diff = targetY - currentY;
-            const factor = 1 - Math.pow(1 - 0.12, dt);
-            currentY += diff * factor;
-
-            if (Math.abs(diff) < 0.1) {
-              currentY = targetY;
-            }
-
-            content.style.transform = `translateY(${-currentY}px)`;
-
-            if (progress && maxScroll > 0) {
-              const ratio = Math.min(1, Math.max(0, currentY / maxScroll));
-              progress.style.transform = `scaleX(${ratio})`;
-            }
-
-            if (isHovered || Math.abs(targetY - currentY) >= 0.1) {
-              rafId = requestAnimationFrame(tick);
-            } else {
-              lastTime = 0;
-            }
-          }
-
-          // Hover: Inicia tour automático (apenas em desktop com mouse)
-          card.addEventListener('mouseenter', () => {
-            if (disableAutoScroll) return;
-            isHovered = true;
-            userInteracted = false;
-            ensureRunning();
-            if (statusText) {
-              statusText.textContent = 'Simulação Ativa';
-              statusText.classList.add('text-electric-cyan');
-            }
-            if (pulseDot) {
-              pulseDot.classList.add('animate-ping');
-            }
-          });
-
-          card.addEventListener('mouseleave', () => {
-            if (disableAutoScroll) return;
-            isHovered = false;
-            userInteracted = false;
-            clearTimeout(resumeAutoTimer);
-            targetY = 0;
-            ensureRunning();
-            if (statusText) {
-              statusText.textContent = 'Passe o mouse ou role';
-              statusText.classList.remove('text-electric-cyan');
-            }
-            if (pulseDot) {
-              pulseDot.classList.remove('animate-ping');
-            }
-          });
-
-          // Rodinha do Mouse (Wheel)
-          card.addEventListener('wheel', (e) => {
-            if (disableAutoScroll) return;
-            e.preventDefault();
-            userInteracted = true;
-            targetY += e.deltaY * 3.2;
-            targetY = Math.max(0, Math.min(targetY, maxScroll));
-            ensureRunning();
-
-            if (statusText) {
-              statusText.textContent = 'Navegando...';
-            }
-
-            clearTimeout(resumeAutoTimer);
-            resumeAutoTimer = setTimeout(() => {
-              userInteracted = false;
-              if (isHovered && statusText) {
-                statusText.textContent = 'Simulação Ativa';
-              }
-            }, 2500);
-          }, { passive: false });
-
-          // Toque / Mobile (Touch Swipe) - desativado em dispositivos propensos a glitch
-          if (!disableAutoScroll) {
-            let touchStartY = 0;
-            let touchStartScroll = 0;
-
-            stage.addEventListener('touchstart', (e) => {
-              if (e.touches.length === 1) {
-                touchStartY = e.touches[0].clientY;
-                touchStartScroll = targetY;
-                userInteracted = true;
-                isHovered = true;
-                ensureRunning();
-              }
-            }, { passive: true });
-
-            stage.addEventListener('touchmove', (e) => {
-              if (e.touches.length === 1) {
-                const delta = touchStartY - e.touches[0].clientY;
-                targetY = Math.max(0, Math.min(touchStartScroll + delta * 6, maxScroll));
-                ensureRunning();
-              }
-            }, { passive: true });
-
-            stage.addEventListener('touchend', () => {
-              clearTimeout(resumeAutoTimer);
-              resumeAutoTimer = setTimeout(() => {
-                userInteracted = false;
-                ensureRunning();
-              }, 2000);
-            });
-          }
-
-          // Clique no Mockup: Abre o site diretamente em nova aba
-          let isDragClick = false;
-          let startClickX = 0;
-          let startClickY = 0;
-
-          stage.addEventListener('mousedown', (e) => {
-            isDragClick = false;
-            startClickX = e.clientX;
-            startClickY = e.clientY;
-          });
-
-          stage.addEventListener('mouseup', (e) => {
-            const dist = Math.hypot(e.clientX - startClickX, e.clientY - startClickY);
-            if (dist > 8) {
-              isDragClick = true;
-            }
-          });
-
-          stage.addEventListener('click', (e) => {
-            if (e.target.closest('a')) return;
-            if (!isDragClick) {
-              const url = stage.getAttribute('data-target-url') || card.getAttribute('data-url');
-              if (url) {
-                window.open(url, '_blank', 'noopener,noreferrer');
-              }
-            }
-          });
-        });
-      }
-
-      if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', initSiteSimulators);
-      } else {
-        initSiteSimulators();
-      }
-    })();
-  </script>
 </body>
-
 </html>
