@@ -474,6 +474,8 @@ header.site-header.scrolled {
   background: #101419 !important;
   overflow: hidden !important;
   user-select: none !important;
+  transform: translateZ(0) !important;
+  transform-style: flat !important;
 }
 
 .simulator-stage[data-target-url] {
@@ -505,6 +507,7 @@ header.site-header.scrolled {
   overflow: hidden !important;
   background: #000000 !important;
   pointer-events: none !important;
+  transform-style: flat !important;
   -webkit-backface-visibility: hidden !important;
   backface-visibility: hidden !important;
   contain: layout paint style !important;
@@ -515,7 +518,7 @@ header.site-header.scrolled {
   top: 0 !important;
   left: 0 !important;
   width: 100% !important;
-  will-change: transform !important;
+  transform-style: flat !important;
   -webkit-backface-visibility: hidden !important;
   backface-visibility: hidden !important;
 }
