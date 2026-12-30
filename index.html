@@ -967,6 +967,11 @@
         const cards = document.querySelectorAll('.simulator-card');
         if (!cards.length) return;
 
+        // Desativa a rolagem automática em dispositivos touch/Android/iOS propensos a glitch de GPU
+        const disableAutoScroll =
+          window.matchMedia('(hover: none), (pointer: coarse)').matches ||
+          /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini|MIUI|HyperOS|Redmi|POCO|Xiaomi/i.test(navigator.userAgent);
+
         cards.forEach((card) => {
           const stage = card.querySelector('.simulator-stage');
           const scaler = card.querySelector('.simulator-scaler');
@@ -977,6 +982,10 @@
           const pulseDot = card.querySelector('.simulator-pulse');
 
           if (!stage || !scaler || !content || !img) return;
+
+          if (disableAutoScroll && statusText) {
+            statusText.textContent = 'Toque ou arraste';
+          }
 
           // Responsividade pixel-perfect com escala dinâmica
           function updateScale() {
@@ -1067,7 +1076,7 @@
             const dt = lastTime ? Math.min(3, (now - lastTime) / 16.6667) : 1;
             lastTime = now;
 
-            if (isHovered && !userInteracted && !isLooping) {
+            if (!disableAutoScroll && isHovered && !userInteracted && !isLooping) {
               targetY += autoScrollSpeed * dt;
               if (targetY >= maxScroll) {
                 targetY = maxScroll;
@@ -1108,8 +1117,9 @@
             }
           }
 
-          // Hover: Inicia tour automático
+          // Hover: Inicia tour automático (apenas em desktop com mouse)
           card.addEventListener('mouseenter', () => {
+            if (disableAutoScroll) return;
             isHovered = true;
             userInteracted = false;
             ensureRunning();
@@ -1129,7 +1139,7 @@
             targetY = 0;
             ensureRunning();
             if (statusText) {
-              statusText.textContent = 'Passe o mouse ou role';
+              statusText.textContent = disableAutoScroll ? 'Toque ou arraste' : 'Passe o mouse ou role';
               statusText.classList.remove('text-electric-cyan');
             }
             if (pulseDot) {
@@ -1167,7 +1177,9 @@
               touchStartY = e.touches[0].clientY;
               touchStartScroll = targetY;
               userInteracted = true;
-              isHovered = true;
+              if (!disableAutoScroll) {
+                isHovered = true;
+              }
               ensureRunning();
             }
           }, { passive: true });
