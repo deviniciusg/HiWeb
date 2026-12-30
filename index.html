@@ -984,7 +984,8 @@
           if (!stage || !scaler || !content || !img) return;
 
           if (disableAutoScroll && statusText) {
-            statusText.textContent = 'Toque ou arraste';
+            const hasUrl = stage.getAttribute('data-target-url') || card.getAttribute('data-url');
+            statusText.textContent = hasUrl ? 'Toque para abrir' : 'Prévia do Site';
           }
 
           // Responsividade pixel-perfect com escala dinâmica
@@ -1133,13 +1134,14 @@
           });
 
           card.addEventListener('mouseleave', () => {
+            if (disableAutoScroll) return;
             isHovered = false;
             userInteracted = false;
             clearTimeout(resumeAutoTimer);
             targetY = 0;
             ensureRunning();
             if (statusText) {
-              statusText.textContent = disableAutoScroll ? 'Toque ou arraste' : 'Passe o mouse ou role';
+              statusText.textContent = 'Passe o mouse ou role';
               statusText.classList.remove('text-electric-cyan');
             }
             if (pulseDot) {
@@ -1149,6 +1151,7 @@
 
           // Rodinha do Mouse (Wheel)
           card.addEventListener('wheel', (e) => {
+            if (disableAutoScroll) return;
             e.preventDefault();
             userInteracted = true;
             targetY += e.deltaY * 3.2;
@@ -1168,37 +1171,37 @@
             }, 2500);
           }, { passive: false });
 
-          // Toque / Mobile (Touch Swipe)
-          let touchStartY = 0;
-          let touchStartScroll = 0;
+          // Toque / Mobile (Touch Swipe) - desativado em dispositivos propensos a glitch
+          if (!disableAutoScroll) {
+            let touchStartY = 0;
+            let touchStartScroll = 0;
 
-          stage.addEventListener('touchstart', (e) => {
-            if (e.touches.length === 1) {
-              touchStartY = e.touches[0].clientY;
-              touchStartScroll = targetY;
-              userInteracted = true;
-              if (!disableAutoScroll) {
+            stage.addEventListener('touchstart', (e) => {
+              if (e.touches.length === 1) {
+                touchStartY = e.touches[0].clientY;
+                touchStartScroll = targetY;
+                userInteracted = true;
                 isHovered = true;
+                ensureRunning();
               }
-              ensureRunning();
-            }
-          }, { passive: true });
+            }, { passive: true });
 
-          stage.addEventListener('touchmove', (e) => {
-            if (e.touches.length === 1) {
-              const delta = touchStartY - e.touches[0].clientY;
-              targetY = Math.max(0, Math.min(touchStartScroll + delta * 6, maxScroll));
-              ensureRunning();
-            }
-          }, { passive: true });
+            stage.addEventListener('touchmove', (e) => {
+              if (e.touches.length === 1) {
+                const delta = touchStartY - e.touches[0].clientY;
+                targetY = Math.max(0, Math.min(touchStartScroll + delta * 6, maxScroll));
+                ensureRunning();
+              }
+            }, { passive: true });
 
-          stage.addEventListener('touchend', () => {
-            clearTimeout(resumeAutoTimer);
-            resumeAutoTimer = setTimeout(() => {
-              userInteracted = false;
-              ensureRunning();
-            }, 2000);
-          });
+            stage.addEventListener('touchend', () => {
+              clearTimeout(resumeAutoTimer);
+              resumeAutoTimer = setTimeout(() => {
+                userInteracted = false;
+                ensureRunning();
+              }, 2000);
+            });
+          }
 
           // Clique no Mockup: Abre o site diretamente em nova aba
           let isDragClick = false;
